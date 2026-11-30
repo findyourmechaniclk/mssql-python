@@ -376,6 +376,14 @@ jobs:
             exit 1
           fi
 
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('pyproject.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
       - name: Generate patch coverage report
         env:
           COVERAGE_XML: ${{ runner.temp }}/coverage.xml
